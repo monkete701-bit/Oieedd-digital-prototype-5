@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123c63">
+<title>OIEEDD Digital — Prototype de présentation 0.5</title>
+<style>
+:root{
+ --navy:#123c63;--blue:#1769aa;--teal:#11877d;--green:#4c9b45;
+ --gold:#e9ad25;--ink:#17324d;--muted:#5d7182;--bg:#f2f6fa;
+ --line:#d8e3eb;--white:#fff;--soft:#eaf2f8;--warn:#fff5dc;
+ --shadow:0 8px 24px rgba(18,60,99,.08)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#102f50,#176b83);color:white;padding:28px 18px 24px}
+.wrap{max-width:1180px;margin:auto;padding:0 16px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;opacity:.9}
+.status{border:1px solid #ffffff70;border-radius:999px;padding:5px 11px;font-size:.78rem}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.05;margin:18px 0 8px}
+.subtitle{font-size:clamp(1rem,2vw,1.25rem);max-width:850px;margin:0}
+.hero-note{margin-top:18px;max-width:880px;color:#e7f4fb}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0}
+button,.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer;font:inherit}
+button.secondary{background:#e4edf4;color:var(--navy)}
+button.active{background:var(--teal);color:white}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #f0bf48;outline-offset:2px}
+main{padding-bottom:34px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0;box-shadow:var(--shadow)}
+h2{font-size:1.25rem;margin:0 0 12px;color:var(--navy)}
+h3{font-size:1.02rem;margin:0 0 7px;color:var(--navy)}
+p{margin:7px 0}
+.muted{color:var(--muted);font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.metric{background:#f4f8fb;border:1px solid var(--line);border-radius:12px;padding:14px}
+.metric b{display:block;font-size:1.35rem;color:var(--blue)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pillar{border:1px solid var(--line);background:#f8fbfd;border-radius:13px;padding:14px}
+.pillar .letter{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:white;font-weight:800;margin-right:7px}
+.pillar strong{color:var(--navy)}
+.ethics{border-left:5px solid var(--gold);background:#fff9e9;padding:14px 16px;border-radius:10px;margin-top:14px}
+.notice{background:var(--warn);border:1px solid #ecd79b;border-radius:11px;padding:13px 15px;margin:12px 0;font-size:.92rem}
+.success{background:#edf8f1;border:1px solid #b9dfc5;border-radius:11px;padding:13px 15px}
+label{display:block;font-weight:700;font-size:.9rem;margin:11px 0 5px}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #b9cbd5;border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+textarea{min-height:85px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tag{display:inline-block;background:#e8f1f8;color:#18527c;padding:3px 9px;border-radius:999px;font-size:.78rem;font-weight:750}
+.tag.planned{background:#fff3d7;color:#805700}
+.tag.demo{background:#e7f5f0;color:#17644d}
+.hidden{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px 7px;vertical-align:top}
+th{color:var(--muted)}
+footer{padding:22px 16px;text-align:center;color:var(--muted);font-size:.85rem}
+.small{font-size:.82rem}
+.view[aria-hidden="true"]{display:none}
+@media(max-width:760px){
+ .grid,.grid3,.pillars,.row{grid-template-columns:1fr}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel{padding:15px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="topline"><div class="brand">Innovation · Santé · Éducation · Développement</div><span class="status">Prototype de démonstration 0.5</span></div>
+  <h1>OIEEDD Digital</h1>
+  <p class="subtitle"><strong>Une approche intégrée et évolutive</strong> au service de la santé, de l’éducation, de la recherche et du développement durable.</p>
+  <p class="hero-note">Une déclinaison numérique du modèle OIEEDD : six dimensions interdépendantes, activables simultanément selon les besoins et le contexte.</p>
+ </div>
+</header>
+
+<main class="wrap">
+<nav aria-label="Navigation principale">
+ <button class="active" data-view="accueil">Présentation</button>
+ <button class="secondary" data-view="observation">Observation</button>
+ <button class="secondary" data-view="intervention">Intervention</button>
+ <button class="secondary" data-view="evaluation">Évaluation</button>
+ <button class="secondary" data-view="education">Éducation</button>
+ <button class="secondary" data-view="developpement">Développement</button>
+ <button class="secondary" data-view="durabilite">Durabilité</button>
+ <button class="secondary" data-view="ia">IA & innovation</button>
+ <button class="secondary" data-view="suivi">Suivi & éthique</button>
+</nav>
+
+<section id="accueil" class="view">
+ <div class="panel">
+  <h2>OIEEDD Digital en bref</h2>
+  <p>OIEEDD Digital est le projet de déclinaison numérique du modèle OIEEDD — Observation, Intervention, Évaluation, Éducation, Développement et Durabilité. Il vise à soutenir une compréhension globale des situations et à organiser les actions, l’apprentissage, l’évaluation et la continuité des interventions.</p>
+  <div class="metrics">
+   <div class="metric"><b>6</b><span>dimensions intégrées</span></div>
+   <div class="metric"><b>1</b><span>éthique transversale</span></div>
+   <div class="metric"><b>Multi-contextes</b><span>clinique, familial, communautaire, éducatif et institutionnel</span></div>
+   <div class="metric"><b>Prototype 0.5</b><span>maquette de parcours et de fonctionnalités</span></div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h2>Les six dimensions interdépendantes</h2>
+  <p class="muted">Le schéma présente un système intégré : les dimensions ne sont pas des étapes obligatoirement linéaires. Elles peuvent fonctionner simultanément et s’influencer mutuellement selon la situation.</p>
+  <div class="pillars">
+   <div class="pillar"><span class="letter">O</span><strong>Observation holistique</strong><p>Comprendre la personne, ses expériences et capacités, sa famille, son environnement, les aspects cliniques, éducatifs, sociaux et institutionnels ainsi que leurs interactions.</p></div>
+   <div class="pillar"><span class="letter">I</span><strong>Intervention</strong><p>Co-construire et organiser des actions avec les personnes concernées, les familles, les communautés, les professionnels et les institutions.</p></div>
+   <div class="pillar"><span class="letter">E</span><strong>Évaluation</strong><p>Apprécier continuellement les besoins, ressources, processus, résultats, effets et changements dans leur contexte.</p></div>
+   <div class="pillar"><span class="letter">E</span><strong>Éducation</strong><p>Construire, acquérir, partager et transformer les connaissances ; renforcer les capacités et l’apprentissage continu.</p></div>
+   <div class="pillar"><span class="letter">D</span><strong>Développement</strong><p>Accompagner les transformations humaines, sanitaires, éducatives, sociales, économiques, technologiques, environnementales et institutionnelles.</p></div>
+   <div class="pillar"><span class="letter">D</span><strong>Durabilité</strong><p>Pérenniser, consolider et adapter les acquis dans le temps, en tenant compte de l’évolution du contexte.</p></div>
+  </div>
+  <div class="ethics"><strong>Éthique transversale :</strong> elle guide les six dimensions et concerne les responsabilités individuelles, collectives, institutionnelles, scientifiques, technologiques, sociales et environnementales. Elle ne constitue pas une septième dimension.</div>
+ </div>
+
+ <div class="grid">
+  <div class="panel"><h2>Fondements du modèle</h2>
+   <h3>Ontologie</h3><p>La réalité comporte des dimensions observables, mais sa compréhension tient également compte des expériences, perceptions et interprétations des personnes concernées.</p>
+   <h3>Épistémologie</h3><p>La connaissance se construit par l’intégration des données scientifiques, de l’expérience professionnelle, des savoirs des personnes et communautés, de l’observation du contexte et des résultats des interventions.</p>
+   <h3>Axiologie</h3><p>Les valeurs, responsabilités et exigences éthiques orientent l’ensemble du modèle.</p>
+  </div>
+  <div class="panel"><h2>Domaines d’application envisagés</h2>
+   <ul><li>Santé et sciences infirmières</li><li>Formation et éducation</li><li>Recherche et recherche-intervention</li><li>Santé communautaire</li><li>Développement social et institutionnel</li><li>Transformation numérique et durabilité</li></ul>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>État réel d’avancement</h2>
+  <p><span class="tag demo">Conçu</span> Fondements conceptuels et méthodologiques du modèle structurés.</p>
+  <p><span class="tag demo">Maquette disponible</span> Prototype de démonstration permettant de discuter des parcours et des champs fonctionnels.</p>
+  <p><span class="tag planned">À développer</span> Application sécurisée, intelligence artificielle opérationnelle, mode hors connexion robuste, synchronisation et déploiement SaaS.</p>
+  <div class="notice"><strong>Transparence :</strong> cette version 0.5 est un prototype front-end avec connecteur préparé ; l’IA réelle ne fonctionne qu’après configuration et déploiement du backend. Elle ne constitue pas une application clinique opérationnelle. Les données sont fictives ; aucune IA réelle, synchronisation serveur ou fonction de diagnostic n’est activée.</div>
+ </div>
+ <div class="panel">
+  <h2>Partenariats recherchés</h2>
+  <div class="grid3">
+   <div><h3>Technologie</h3><p>Développeurs, ingénieurs logiciels, spécialistes IA, cybersécurité et architecture SaaS.</p></div>
+   <div><h3>Science & terrain</h3><p>Universités, centres de recherche, établissements de santé et communautés pilotes.</p></div>
+   <div><h3>Accompagnement</h3><p>Incubateurs, programmes d’innovation, investisseurs à impact et organismes de financement.</p></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>Concepteur</h2>
+  <p><strong>Leka Alindekane Marcel</strong><br>Concepteur du modèle OIEEDD<br>Enseignant-Chercheur et Assistant de Recherche — ISTM-Kinshasa, RDC</p>
+  <p><strong>Téléphone :</strong> <a href="tel:+243842456820">+243 842 456 820</a><br>
+  <strong>E-mail :</strong> <a href="mailto:monkete701@gmail.com">monkete701@gmail.com</a><br>
+  <strong>ORCID :</strong> <span class="tag planned">Identifiant à renseigner</span></p>
+  <p class="muted">Ambition : contribuer au développement d’une solution numérique utile, responsable, évolutive et adaptée aux réalités des contextes africains.</p>
+ </div>
+</section>
+
+<section id="observation" class="view hidden" aria-hidden="true">
+ <div class="panel"><h2>O — Observation holistique</h2><p>L’observation ne se limite pas à la collecte de données. Elle cherche à comprendre une situation dans sa globalité et dans son évolution.</p>
+ <form id="obsForm">
+  <div class="row"><div><label for="ref">Code fictif de situation</label><input id="ref" required placeholder="Ex. DEMO-001"></div><div><label for="ageGroup">Groupe d’âge</label><select id="ageGroup"><option>Nouveau-né</option><option>Nourrisson</option><option>Enfant</option><option>Adolescent</option><option>Adulte</option></select></div></div>
+  <div class="row"><div><label for="context">Contexte</label><select id="context"><option>Service hospitalier</option><option>Domicile</option><option>Communauté</option><option>Structure de formation</option><option>Institution / organisation</option></select></div><div><label for="need">Besoin ou situation étudiée (fictif)</label><input id="need" placeholder="Décrire le sujet de l’observation"></div></div>
+  <label for="person">Personne : besoins, état, expérience et capacités</label><textarea id="person"></textarea>
+  <label for="clinical">Dimensions cliniques et sanitaires</label><textarea id="clinical"></textarea>
+  <label for="family">Famille, relations et environnement communautaire</label><textarea id="family"></textarea>
+  <label for="social">Dimensions éducatives, sociales, culturelles et matérielles</label><textarea id="social"></textarea>
+  <label for="institution">Dimensions organisationnelles et institutionnelles</label><textarea id="institution"></textarea>
+  <label for="interactions">Interactions observées et évolution dans le temps</label><textarea id="interactions"></textarea>
+  <div class="actions"><button type="submit">Enregistrer la situation fictive</button><button class="secondary" type="reset">Réinitialiser</button></div>
+ </form></div>
+</section>
+
+<section id="intervention" class="view hidden" aria-hidden="true">
+ <div class="panel"><h2>I — Intervention</h2><p>L’intervention est collaborative et participative. Les personnes et communautés concernées sont des acteurs du changement, et non de simples bénéficiaires.</p>
+ <label for="intRef">Code fictif de situation</label><input id="intRef" placeholder="DEMO-001">
+ <label for="participants">Acteurs à associer</label><textarea id="participants" placeholder="Personne concernée, famille, communauté, professionnels, chercheurs, institutions…"></textarea>
+ <label for="actionPlan">Action co-construite / intervention envisagée</label><textarea id="actionPlan"></textarea>
+ <div class="row"><div><label for="responsible">Responsable ou équipe</label><input id="responsible"></div><div><label for="deadline">Échéance envisagée</label><input id="deadline" type="date"></div></div>
+ <label for="protocol">Protocole ou référence à valider, si applicable</label><input id="protocol">
+ <div class="notice">Toute intervention clinique doit être définie et validée par des professionnels compétents selon les protocoles applicables.</div>
+ <button onclick="saveNote('intervention',['intRef','participants','actionPlan','responsible','deadline','protocol'],'intMsg')">Enregistrer la note de démonstration</button><p id="intMsg" class="muted"></p></div>
+</section>
+
+<section id="evaluation" class="view hidden" aria-hidden="true">
+ <div class="panel"><h2>E — Évaluation systémique et continue</h2><p>L’évaluation porte sur les besoins, les ressources, les processus, les interventions, les résultats, les effets et les changements. Elle est contextualisée et évolutive.</p>
+ <label for="evalRef">Code fictif de situation</label><input id="evalRef">
+ <label for="needs">Besoins et ressources identifiés</label><textarea id="needs"></textarea>
+ <label for="process">Processus et mise en œuvre des interventions</label><textarea id="process"></textarea>
+ <label for="results">Résultats, effets et changements observés</label><textarea id="results"></textarea>
+ <div class="row"><div><label for="indicator">Indicateur proposé</label><input id="indicator"></div><div><label for="frequency">Fréquence de réévaluation</label><select id="frequency"><option>À déterminer</option><option>Quotidienne</option><option>Hebdomadaire</option><option>Mensuelle</option><option>Selon le contexte</option></select></div></div>
+ <button onclick="saveNote('evaluation',['evalRef','needs','process','results','indicator','frequency'],'evalMsg')">Enregistrer l’évaluation fictive</button><p id="evalMsg" class="muted"></p></div>
+</section>
+
+<section id="education" class="view hidden" aria-hidden="true">
+ <div class="panel"><h2>E — Éducation et apprentissage</h2><p>L’éducation concerne la construction, l’acquisition, le partage et la transformation des connaissances avec les personnes, familles, communautés, professionnels, chercheurs et institutions.</p>
+ <div class="grid">
+  <div><h3>Professionnels et institutions</h3><label for="proTopic">Thème de formation</label><input id="proTopic"><label for="proGoal">Objectif d’apprentissage</label><textarea id="proGoal"></textarea></div>
+  <div><h3>Personnes, familles et communautés</h3><label for="communityTopic">Thème éducatif</label><input id="communityTopic"><label for="communityGoal">Connaissances à partager ou renforcer</label><textarea id="communityGoal"></textarea></div>
+ </div>
+ <label for="learning">Apprentissages, retours d’expérience et besoins de renforcement</label><textarea id="learning"></textarea>
+ <button onclick="saveNote('education',['proTopic','proGoal','communityTopic','communityGoal','learning'],'eduMsg')">Enregistrer les notes éducatives</button><p id="eduMsg" class="muted"></p></div>
+</section>
+
+<section id="developpement" class="view hidden" aria-hidden="true">
+ <div class="panel"><h2>D — Développement</h2><p>Le développement désigne un processus de transformation globale qui peut concerner les dimensions humaines, sanitaires, éducatives, sociales, économiques, technologiques, environnementales et institutionnelles ainsi que leurs interactions.</p>
+ <label for="devRef">Contexte ou projet fictif</label><input id="devRef">
+ <label for="devAreas">Dimensions de transformation concernées</label><textarea id="devAreas" placeholder="Humaines, sanitaires, éducatives, sociales, économiques, technologiques, environnementales, institutionnelles…"></textarea>
+ <label for="devChange">Changement ou capacité à développer</label><textarea id="devChange"></textarea>
+ <label for="devActors">Acteurs et ressources à mobiliser</label><textarea id="devActors"></textarea>
+ <label for="devProgress">Évolution attendue ou observée</label><textarea id="devProgress"></textarea>
+ <button onclick="saveNote('developpement',['devRef','devAreas','devChange','devActors','devProgress'],'devMsg')">Enregistrer la note de développement</button><p id="devMsg" class="muted"></p></div>
+</section>
+
+<section id="durabilite" class="view hidden" aria-hidden="true">
+ <div class="panel"><h2>D — Durabilité</h2><p>La durabilité vise la pérennisation, la consolidation et l’adaptation des acquis dans le temps, en intégrant les dimensions humaines, sociales, économiques, environnementales, institutionnelles et technologiques.</p>
+ <label for="durRef">Projet ou situation fictive</label><input id="durRef">
+ <label for="gains">Acquis à consolider</label><textarea id="gains"></textarea>
+ <label for="resources">Ressources et responsabilités pour maintenir les acquis</label><textarea id="resources"></textarea>
+ <label for="risks">Risques, contraintes et changements du contexte</label><textarea id="risks"></textarea>
+ <label for="adaptation">Mesures d’adaptation et continuité envisagée</label><textarea id="adaptation"></textarea>
+ <button onclick="saveNote('durabilite',['durRef','gains','resources','risks','adaptation'],'durMsg')">Enregistrer la note de durabilité</button><p id="durMsg" class="muted"></p></div>
+</section>
+
+<section id="ia" class="view hidden" aria-hidden="true">
+ <div class="panel"><h2>Intelligence artificielle et innovation</h2><p>L’intelligence artificielle est envisagée comme un outil d’appui aux activités du modèle, sous contrôle humain et selon des règles de gouvernance appropriées.</p>
+ <div class="grid3">
+  <div class="pillar"><h3>Analyse assistée</h3><p>Aider à organiser et synthétiser des informations pertinentes, après validation des données et des usages.</p><span class="tag planned">À développer</span></div>
+  <div class="pillar"><h3>Appui à l’apprentissage</h3><p>Faciliter l’accès à des contenus éducatifs validés et adaptés aux publics.</p><span class="tag planned">À développer</span></div>
+  <div class="pillar"><h3>Aide à la décision</h3><p>Présenter des informations et options documentées sans remplacer le jugement des professionnels.</p><span class="tag planned">À développer</span></div>
+ </div>
+ <label for="aiQuestion">Exemple de besoin à explorer (sans donnée personnelle ou médicale réelle)</label><textarea id="aiQuestion" placeholder="Ex. organiser les thèmes d’une formation en santé communautaire"></textarea>
+ <button onclick="document.getElementById('aiNotice').classList.remove('hidden')">Afficher le cadre de démonstration</button>
+ <div id="aiNotice" class="notice hidden"><strong>Simulation seulement :</strong> aucun moteur d’intelligence artificielle n’est connecté à cette maquette. Les réponses automatisées, modèles, validations, traçabilité et contrôles de biais restent à concevoir et tester.</div>
+ <h3>Principes à intégrer avant tout déploiement</h3>
+ <ul><li>Supervision et responsabilité humaines.</li><li>Confidentialité, sécurité et minimisation des données.</li><li>Transparence sur les limites des systèmes.</li><li>Validation scientifique, clinique et contextuelle des contenus.</li><li>Équité, accessibilité et adaptation linguistique.</li></ul>
+ </div>
+
+ <div class="panel">
+  <h2>Assistant OIEEDD — analyse intégrée</h2>
+  <p>L’assistant organise une situation à travers les six dimensions interdépendantes du modèle. Il fournit une synthèse de travail et des pistes à examiner avec les acteurs concernés.</p>
+  <div class="notice"><strong>Cadre de démonstration :</strong> utilisez uniquement des situations fictives ou des données anonymisées. Ne saisissez aucune donnée personnelle, dossier patient ou information confidentielle. Les sorties ne constituent ni un diagnostic ni une décision clinique.</div>
+  <label for="apiEndpoint">Adresse du serveur OIEEDD (backend)</label>
+  <input id="apiEndpoint" type="url" value="http://127.0.0.1:8000" aria-describedby="endpointHelp">
+  <p id="endpointHelp" class="muted small">Pour un test local, conservez cette adresse. En ligne, elle devra être remplacée par l’adresse HTTPS du serveur déployé. Aucune clé API ne doit être saisie ici.</p>
+  <label for="assistantContext">Domaine de la situation</label>
+  <select id="assistantContext"><option>Santé communautaire (simulation)</option><option>Éducation et formation (simulation)</option><option>Recherche et intervention (simulation)</option><option>Développement communautaire (simulation)</option><option>Organisation / institution (simulation)</option></select>
+  <label for="assistantPrompt">Décrivez la situation fictive ou la question à analyser</label>
+  <textarea id="assistantPrompt" rows="5" placeholder="Ex. Dans une zone urbaine, plusieurs familles rapportent des difficultés d’accès à l’information préventive. Les relais communautaires sont actifs, mais la coordination avec les structures locales est irrégulière..."></textarea>
+  <div class="actions"><button id="analyzeBtn" type="button">Analyser avec OIEEDD AI</button><button class="secondary" id="clearAssistant" type="button">Effacer</button></div>
+  <p id="assistantStatus" class="muted" role="status" aria-live="polite">État : backend non vérifié. La connexion réelle nécessite un serveur configuré.</p>
+  <div id="assistantResult" class="success hidden" aria-live="polite" style="white-space:pre-wrap"></div>
+ </div>
+
+ <div class="panel"><h2>Architecture numérique envisagée</h2>
+ <p><span class="tag planned">À développer</span> Application SaaS, mode hors connexion robuste, synchronisation sécurisée, gestion des rôles, journal d’audit, sauvegardes, interopérabilité et hébergement conforme aux exigences applicables.</p>
+ </div>
+</section>
+
+<section id="suivi" class="view hidden" aria-hidden="true">
+ <div class="panel"><h2>Accompagnement continu, éthique et recherche-action</h2><p>Cette dimension soutient la continuité, l’apprentissage à partir de l’expérience et la prise en compte des responsabilités éthiques dans l’ensemble du modèle.</p>
+ <label for="followRef">Code fictif de situation</label><input id="followRef">
+ <label for="followup">Prochaine étape / suivi prévu</label><textarea id="followup"></textarea>
+ <label for="ethics">Point éthique à vérifier</label><textarea id="ethics" placeholder="Consentement, confidentialité, accès limité, dignité, équité…"></textarea>
+ <label for="research">Question de recherche-action / apprentissage</label><textarea id="research"></textarea>
+ <button onclick="saveNote('suivi',['followRef','followup','ethics','research'],'followMsg')">Enregistrer les notes de suivi</button><p id="followMsg" class="muted"></p>
+ <div class="notice">Les données de cette démonstration sont stockées localement dans le navigateur. Ne saisissez aucune donnée réelle de patient, aucun nom, identifiant ou renseignement confidentiel.</div>
+ </div>
+ <div class="panel"><h2>Limites de cette version</h2><ul><li>Pas de diagnostic ni de recommandation thérapeutique.</li><li>Pas de connexion à un serveur ni de synchronisation multi-utilisateur.</li><li>Pas de mode hors connexion robuste garanti.</li><li>Pas de moteur IA opérationnel.</li><li>Pas encore de gestion des comptes, rôles, audit ou hébergement sécurisé.</li></ul></div>
+</section>
+
+<div class="panel">
+ <h2>Outils de démonstration</h2>
+ <p class="muted">Les informations saisies dans cette maquette sont fictives et restent dans le stockage local de ce navigateur.</p>
+ <div class="actions"><button class="secondary" onclick="exportData()">Exporter les données fictives (JSON)</button><button class="secondary" onclick="clearData()">Effacer les données locales</button></div>
+ <p id="globalMsg" class="muted" aria-live="polite"></p>
+</div>
+</main>
+<footer>OIEEDD Digital · Prototype de présentation 0.5 · Maquette de co-conception uniquement · Leka Alindekane Marcel · ISTM-Kinshasa, RDC</footer>
+
+<script>
+const KEY='oieedd_digital_proto_05';
+let state={cases:[],notes:{}};
+try{const saved=localStorage.getItem(KEY);if(saved)state=JSON.parse(saved)}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){document.getElementById('globalMsg').textContent='Stockage local indisponible dans ce navigateur.';}}
+function show(id){
+ document.querySelectorAll('.view').forEach(v=>{const active=v.id===id;v.classList.toggle('hidden',!active);v.setAttribute('aria-hidden',String(!active));});
+ document.querySelectorAll('nav button').forEach(b=>{const active=b.dataset.view===id;b.classList.toggle('active',active);b.classList.toggle('secondary',!active);});
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+document.getElementById('obsForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const item={ref:v('ref'),ageGroup:v('ageGroup'),context:v('context'),need:v('need'),person:v('person'),clinical:v('clinical'),family:v('family'),social:v('social'),institution:v('institution'),interactions:v('interactions'),createdAt:new Date().toISOString(),demo:true};
+ if(state.cases.some(c=>c.ref===item.ref)){alert('Ce code fictif existe déjà. Choisissez-en un autre.');return;}
+ state.cases.push(item);persist();e.target.reset();document.getElementById('globalMsg').textContent='Situation fictive enregistrée localement.';show('accueil');
+});
+function v(id){return document.getElementById(id).value.trim()}
+function saveNote(section,ids,target){
+ state.notes[section]=ids.map(id=>({field:id,value:v(id)}));
+ persist();document.getElementById(target).textContent='Note de démonstration enregistrée localement dans ce navigateur.';
+}
+function exportData(){
+ const blob=new Blob([JSON.stringify({prototype:'OIEEDD Digital 0.5',exportedAt:new Date().toISOString(),data:state},null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='oieedd-digital-demo-05.json';a.click();URL.revokeObjectURL(url);
+}
+function clearData(){
+ if(confirm('Effacer toutes les données fictives enregistrées localement dans ce navigateur ?')){state={cases:[],notes:{}};persist();document.getElementById('globalMsg').textContent='Données locales effacées.';}
+}
+
+const analyzeBtn=document.getElementById('analyzeBtn');
+if(analyzeBtn){
+ analyzeBtn.addEventListener('click', async ()=>{
+  const endpoint=document.getElementById('apiEndpoint').value.trim().replace(/\/+$/,'');
+  const prompt=document.getElementById('assistantPrompt').value.trim();
+  const domain=document.getElementById('assistantContext').value;
+  const status=document.getElementById('assistantStatus');
+  const result=document.getElementById('assistantResult');
+  if(!prompt){status.textContent='Veuillez décrire une situation fictive avant de lancer l’analyse.';return;}
+  if(prompt.length>8000){status.textContent='La description est trop longue (maximum 8 000 caractères).';return;}
+  analyzeBtn.disabled=true;analyzeBtn.textContent='Analyse en cours…';
+  result.classList.add('hidden');status.textContent='Connexion au backend…';
+  try{
+   const response=await fetch(endpoint+'/api/assistant/analyze',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({domain:domain,scenario:prompt})
+   });
+   const data=await response.json().catch(()=>({detail:'Réponse serveur illisible.'}));
+   if(!response.ok) throw new Error(data.detail||('Erreur HTTP '+response.status));
+   result.textContent=data.analysis||'Aucun contenu retourné.';
+   result.classList.remove('hidden');
+   status.textContent='Analyse reçue du backend. À faire vérifier par les acteurs et experts compétents.';
+  }catch(err){
+   status.textContent='Assistant non connecté : '+err.message+'. Vérifiez que le backend est démarré et que son adresse est correcte.';
+  }finally{analyzeBtn.disabled=false;analyzeBtn.textContent='Analyser avec OIEEDD AI';}
+ });
+ document.getElementById('clearAssistant').addEventListener('click',()=>{
+  document.getElementById('assistantPrompt').value='';
+  document.getElementById('assistantResult').textContent='';
+  document.getElementById('assistantResult').classList.add('hidden');
+  document.getElementById('assistantStatus').textContent='État : backend non vérifié. La connexion réelle nécessite un serveur configuré.';
+ });
+}
+
+</script>
+</body>
+</html>
